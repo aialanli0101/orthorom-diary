@@ -280,8 +280,8 @@ window.ORTHO_DATA = {
       lockReason: "高敏感度期暫停關節囊外轉牽拉，待疼痛下降至中敏感度（痛 4～6/10）後自動解鎖。",
       lockFooter: "鎖定中（中敏感度解鎖）",
       rigKey: "shoulder_wall_er",
-      illustrationSrc: "images/shoulder_wall_er.svg",
-      panelLabels: { left: "左圖｜肘屈 90° 貼身・前臂水平朝前貼門框", right: "右圖｜前臂不動・對側腳跨前・胸口轉離牆面" },
+      illustrationSrc: "images/shoulder_wall_er.jpg",
+      panelLabels: { left: "左圖｜肘屈 90° 貼身・前臂平貼門框", right: "右圖｜前臂不動・對側腳跨前・胸口轉離牆面" },
       defaultMode: "svg",
       videos: [
         {
