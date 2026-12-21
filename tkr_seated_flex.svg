@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7DCC7"/>
+      <stop offset="68%" stop-color="#EBC3A4"/>
+      <stop offset="100%" stop-color="#DDA984"/>
+    </linearGradient>
+    <linearGradient id="skinFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9C7AE"/>
+      <stop offset="100%" stop-color="#CFA07E"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3F5F8"/>
+      <stop offset="100%" stop-color="#D7DEE6"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#536885"/>
+      <stop offset="100%" stop-color="#35465E"/>
+    </linearGradient>
+    <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E6CFAF"/>
+      <stop offset="100%" stop-color="#C2A378"/>
+    </linearGradient>
+    <g id="chairAndTorso">
+      <!-- Floor line -->
+      <line x1="68" y1="598" x2="560" y2="598" stroke="#CBD5E1" stroke-width="2.4"/>
+      <!-- Sturdy high wooden clinical chair -->
+      <rect x="132" y="196" width="22" height="402" rx="5" fill="url(#wood)" stroke="#475569" stroke-width="2.2"/>
+      <rect x="148" y="384" width="206" height="24" rx="5" fill="url(#wood)" stroke="#475569" stroke-width="2.2"/>
+      <rect x="326" y="408" width="20" height="190" rx="4" fill="url(#wood)" stroke="#475569" stroke-width="2.2"/>
+      <line x1="154" y1="504" x2="326" y2="504" stroke="#786248" stroke-width="8" stroke-linecap="round"/>
+      <!-- Seated male head in profile facing right -->
+      <path d="M238 112 Q252 112 260 126 Q268 140 272 146 L264 152 Q268 164 260 174 Q252 184 236 184 L232 204 L204 202 L208 178 Q196 162 198 138 Q202 112 238 112 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.2" stroke-linejoin="round"/>
+      <!-- Brown hair -->
+      <path d="M258 126 Q254 106 230 104 Q202 104 194 128 Q190 152 202 172 Q212 166 212 152 Q220 146 218 134 Q236 126 258 126 Z" fill="#7D5E46" stroke="#3B4453" stroke-width="2"/>
+      <path d="M248 140 Q254 139 258 142" fill="none" stroke="#3B4453" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- Light gray T-shirt upright torso -->
+      <path d="M192 200 Q222 194 246 204 Q264 224 268 272 L264 342 L176 344 Q168 276 176 226 Q180 206 192 200 Z" fill="url(#shirt)" stroke="#3B4453" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M204 264 Q234 274 260 270" fill="none" stroke="#94A3B8" stroke-width="1.7"/>
+      <!-- Near arm resting steady on chair seat/thigh -->
+      <path d="M196 214 Q216 212 230 226 L236 276 L192 276 Z" fill="url(#shirt)" stroke="#3B4453" stroke-width="2.1"/>
+      <path d="M198 274 L228 274 L240 344 L274 354 Q286 358 282 368 L224 364 Q206 360 202 338 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.1" stroke-linejoin="round"/>
+      <!-- Navy shorts firmly seated on chair -->
+      <path d="M176 340 L264 338 Q304 338 332 344 L330 386 L186 386 Q172 384 176 340 Z" fill="url(#shorts)" stroke="#2C3A4E" stroke-width="2.3" stroke-linejoin="round"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <line x1="640" y1="54" x2="640" y2="666" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- LEFT PANEL: Seated 90 degree starting posture -->
+  <g transform="translate(20, 0)">
+    <use href="#chairAndTorso"/>
+    <!-- Far healthy leg at 90 degrees -->
+    <path d="M326 346 L396 350 Q416 352 418 374 L416 564 L468 580 Q474 590 462 594 L388 594 L384 396 L326 386 Z" fill="url(#skinFar)" stroke="#556070" stroke-width="2"/>
+    <!-- Near affected thigh & shin strictly 90 degrees -->
+    <path d="M324 344 L384 348 Q404 352 404 374 L404 568 L458 584 Q464 594 452 597 L374 597 L368 400 L322 388 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.3" stroke-linejoin="round"/>
+    <path d="M388 360 Q398 370 396 384" fill="none" stroke="#B78362" stroke-width="1.8"/>
+    <!-- Subtle 90 degree angle indicator -->
+    <path d="M368 408 L352 408 L352 424" fill="none" stroke="#64748B" stroke-width="2" stroke-dasharray="4 3"/>
+  </g>
+
+  <!-- RIGHT PANEL: Seated knee flexion tucked under chair (~115°) with healthy foot assist -->
+  <g transform="translate(660, 0)">
+    <use href="#chairAndTorso"/>
+    <!-- Subtle ghost 90° reference line -->
+    <line x1="384" y1="372" x2="384" y2="578" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>
+    <!-- Blue flexion angle fan (90° -> 115°) -->
+    <path d="M384 372 L384 486 A114 114 0 0 1 335 475 Z" fill="#2563EB" opacity="0.16"/>
+    <path d="M384 486 A114 114 0 0 1 335 475" fill="none" stroke="#2563EB" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- Near affected leg tucked backward under chair (~115°) -->
+    <path d="M324 344 L384 348 Q404 352 402 376 L326 566 L372 582 Q378 592 366 596 L292 596 L298 552 L356 398 L322 388 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Opposite healthy foot gently assisting in front of affected ankle -->
+    <path d="M386 356 L404 374 L366 550 L402 562 Q408 574 394 578 L340 568 L340 536 L364 410 Z" fill="url(#skinFar)" stroke="#475569" stroke-width="2" opacity="0.92"/>
+    <!-- Curved blue assist push arrow backward under chair -->
+    <path d="M474 514 Q432 536 382 528" fill="none" stroke="#2563EB" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="366,525 388,517 385,537" fill="#2563EB"/>
+  </g>
+</svg>

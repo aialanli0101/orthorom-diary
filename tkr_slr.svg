@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F7DCC7"/>
+      <stop offset="68%" stop-color="#EBC3A4"/>
+      <stop offset="100%" stop-color="#DDA984"/>
+    </linearGradient>
+    <linearGradient id="skinFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E9C7AE"/>
+      <stop offset="100%" stop-color="#CFA07E"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F3F5F8"/>
+      <stop offset="100%" stop-color="#D7DEE6"/>
+    </linearGradient>
+    <linearGradient id="shorts" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#536885"/>
+      <stop offset="100%" stop-color="#35465E"/>
+    </linearGradient>
+    <linearGradient id="bedTop" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <linearGradient id="pillow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E2E8F0"/>
+    </linearGradient>
+    <g id="slrBase">
+      <!-- Clinical treatment bed -->
+      <rect x="64" y="476" width="16" height="92" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+      <rect x="530" y="476" width="16" height="92" rx="3" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+      <rect x="40" y="442" width="530" height="36" rx="14" fill="url(#bedTop)" stroke="#475569" stroke-width="2.4"/>
+      <line x1="214" y1="442" x2="214" y2="478" stroke="#94A3B8" stroke-width="2"/>
+      <!-- Pillow -->
+      <path d="M52 442 Q50 406 84 400 Q130 394 156 410 Q170 422 166 442 Z" fill="url(#pillow)" stroke="#475569" stroke-width="2.2"/>
+      <!-- Supine head -->
+      <path d="M128 412 Q138 404 146 394 Q142 387 148 383 Q150 379 146 374 Q152 364 140 356 Q124 346 102 350 Q80 354 74 376 Q70 396 86 412 Q104 422 128 412 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.2" stroke-linejoin="round"/>
+      <path d="M138 358 Q122 342 96 346 Q74 352 68 376 Q66 396 82 412 Q92 402 96 390 Q104 384 102 374 Q116 364 138 358 Z" fill="#7D5E46" stroke="#3B4453" stroke-width="2"/>
+      <path d="M126 373 Q131 371 134 374" fill="none" stroke="#3B4453" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M134 406 L156 400 L160 426 L136 426 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2"/>
+      <!-- Far healthy leg bent with foot flat on bed to protect lower back -->
+      <path d="M342 396 L418 310 Q432 296 446 312 L486 426 L518 432 Q522 440 510 442 L456 442 L424 354 L364 426 Z" fill="url(#skinFar)" stroke="#556070" stroke-width="2.1" stroke-linejoin="round"/>
+      <!-- Light gray T-shirt -->
+      <path d="M156 394 Q198 374 264 386 Q284 390 292 400 L288 440 L152 440 Q144 418 156 394 Z" fill="url(#shirt)" stroke="#3B4453" stroke-width="2.3" stroke-linejoin="round"/>
+      <!-- Resting arm -->
+      <path d="M174 404 Q210 422 252 424 L310 422 Q326 422 334 430 Q336 438 322 440 L248 440 Q198 440 170 424 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.1"/>
+      <path d="M168 392 Q192 392 206 402 L198 426 L166 422 Z" fill="url(#shirt)" stroke="#3B4453" stroke-width="2.1"/>
+      <!-- Navy shorts -->
+      <path d="M286 392 Q324 388 364 396 L360 440 L284 440 Z" fill="url(#shorts)" stroke="#2C3A4E" stroke-width="2.3"/>
+    </g>
+  </defs>
+
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <line x1="640" y1="54" x2="640" y2="666" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- LEFT PANEL: Step 1 — Lock knee straight (0°) & engage quadriceps on bed -->
+  <g transform="translate(20, 0)">
+    <use href="#slrBase"/>
+    <!-- Affected leg flat and completely locked straight at 0° -->
+    <path d="M356 398 Q404 396 444 404 Q484 406 534 410 L548 374 Q556 372 560 384 L554 434 Q544 440 526 436 Q482 436 442 434 Q400 438 354 438 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Soft green quadriceps activation highlight -->
+    <path d="M366 402 Q404 398 434 406 Q418 418 366 416 Z" fill="#22C55E" opacity="0.36"/>
+    <circle cx="444" cy="419" r="18" fill="none" stroke="#16A34A" stroke-width="2.6" stroke-dasharray="5 4"/>
+  </g>
+
+  <!-- RIGHT PANEL: Step 2 — Straight Leg Raise to 30 degrees (knee strictly locked 0°) -->
+  <g transform="translate(660, 0)">
+    <use href="#slrBase"/>
+    <!-- 0° reference horizontal line & 30° green angle fan -->
+    <line x1="354" y1="418" x2="554" y2="418" stroke="#94A3B8" stroke-width="2" stroke-dasharray="6 5"/>
+    <path d="M354 418 L484 418 A130 130 0 0 0 467 353 Z" fill="#22C55E" opacity="0.18"/>
+    <path d="M484 418 A130 130 0 0 0 467 353" fill="none" stroke="#16A34A" stroke-width="3.2"/>
+    <!-- Completely straight affected leg lifted 30° -->
+    <g transform="rotate(-30 354 418)">
+      <path d="M354 398 Q404 396 444 404 Q484 406 534 410 L548 374 Q556 372 560 384 L554 434 Q544 440 526 436 Q482 436 442 434 Q400 438 354 438 Z" fill="url(#skin)" stroke="#3B4453" stroke-width="2.3" stroke-linejoin="round"/>
+      <!-- Green active quadriceps highlight -->
+      <path d="M366 402 Q404 398 434 406 Q418 418 366 416 Z" fill="#22C55E" opacity="0.4"/>
+      <path d="M434 408 Q444 404 452 408" fill="none" stroke="#B78362" stroke-width="1.8"/>
+    </g>
+    <!-- Upward green lift arrow near ankle -->
+    <path d="M542 384 Q552 354 544 326" fill="none" stroke="#16A34A" stroke-width="4.5" stroke-linecap="round"/>
+    <polygon points="540,312 533,334 553,330" fill="#16A34A"/>
+  </g>
+</svg>

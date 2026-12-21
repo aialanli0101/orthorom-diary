@@ -1,0 +1,202 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <!-- Authentic Magee 7th Ed. textbook medical illustration style (modeled on Fig. 13.52 A/B & Fig. 13.51) -->
+    <linearGradient id="skinNear" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF0E6"/>
+      <stop offset="35%" stop-color="#F1D5BD"/>
+      <stop offset="78%" stop-color="#DFB595"/>
+      <stop offset="100%" stop-color="#C99672"/>
+    </linearGradient>
+    <linearGradient id="skinFar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAD0BB"/>
+      <stop offset="68%" stop-color="#D4AE90"/>
+      <stop offset="100%" stop-color="#BE9272"/>
+    </linearGradient>
+    <linearGradient id="tablePad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#4A5568"/>
+      <stop offset="45%" stop-color="#334155"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="leftFade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="1"/>
+      <stop offset="60%" stop-color="#FFFFFF" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="arcRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0.06"/>
+    </linearGradient>
+    <linearGradient id="arcTeal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0.06"/>
+    </linearGradient>
+    <filter id="softWash" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+
+    <!-- Padded dark clinical table edge (directly matching Magee Fig. 13.52 non-weight-bearing table framing) -->
+    <g id="mageeTableEdge">
+      <!-- Subtle ground shadow -->
+      <ellipse cx="220" cy="608" rx="190" ry="12" fill="#94A3B8" opacity="0.18"/>
+      <!-- Treatment table support frame -->
+      <path d="M40 508 L330 508 L314 606 L40 606 Z" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.3"/>
+      <!-- Dark padded clinical plinth edge (calves rest on plinth, ankles & heels extend freely off edge) -->
+      <path d="M36 420 L318 420 Q356 420 356 456 L356 488 Q356 512 326 512 L36 512 Z" fill="url(#tablePad)" stroke="#1E293B" stroke-width="1.6"/>
+      <path d="M40 434 L334 434" fill="none" stroke="#64748B" stroke-width="1.2" opacity="0.55"/>
+    </g>
+
+    <!-- Neutral 90-degree anatomical baseline (tibia axis + perpendicular neutral foot line per Magee p. 1020) -->
+    <g id="neutralAxis">
+      <!-- Tibial shaft horizontal axis -->
+      <line x1="120" y1="398" x2="462" y2="398" stroke="#64748B" stroke-width="1.4" stroke-dasharray="6 5" opacity="0.75"/>
+      <!-- Anatomical 90-degree perpendicular vertical line through malleolus -->
+      <line x1="396" y1="224" x2="396" y2="460" stroke="#475569" stroke-width="1.5" stroke-dasharray="6 4" opacity="0.8"/>
+      <!-- Small right-angle square indicator -->
+      <path d="M396 382 L380 382 L380 398" fill="none" stroke="#64748B" stroke-width="1.3" opacity="0.8"/>
+    </g>
+  </defs>
+
+  <!-- Pure crisp Magee textbook white canvas + thin center vertical divider -->
+  <rect width="1280" height="720" fill="#FFFFFF"/>
+  <line x1="640" y1="52" x2="640" y2="668" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- ==================== LEFT PANEL: Plantar Flexion 50° (Magee Fig. 13.52 A) ==================== -->
+  <g transform="translate(24, 0)">
+    <use href="#mageeTableEdge"/>
+
+    <!-- Far (background) leg & plantarflexed foot matching Magee Fig. 13.52A bilateral view -->
+    <path d="M42 222
+             Q146 232 238 258
+             Q306 276 364 282
+             Q404 286 452 302
+             Q498 318 532 340
+             Q544 350 538 360
+             Q526 364 494 356
+             Q452 344 416 350
+             Q388 354 374 344
+             Q356 334 328 338
+             Q264 348 188 344
+             L42 332 Z"
+          fill="url(#skinFar)" stroke="#5E4D42" stroke-width="1.35" stroke-linejoin="round"/>
+    <!-- Far leg contour & toes -->
+    <path d="M388 302 Q434 312 478 330" fill="none" stroke="#9C755A" stroke-width="1" opacity="0.65"/>
+    <path d="M512 340 Q524 344 532 350" fill="none" stroke="#7A5A44" stroke-width="1" opacity="0.65"/>
+
+    <!-- Plantarflexion 50° angle sector (measured from neutral vertical line 90° forward 50°) -->
+    <path d="M396 398 L396 270 A128 128 0 0 1 494 316 Z" fill="url(#arcRed)"/>
+    <path d="M396 270 A128 128 0 0 1 494 316" fill="none" stroke="#C83E37" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Near (foreground) leg & plantarflexed foot extending off padded plinth -->
+    <!-- Background toes slightly staggered -->
+    <path d="M518 418 Q538 424 548 434 Q544 442 528 438 Z" fill="#D4A684" stroke="#47423E" stroke-width="1.2"/>
+    <path d="M506 426 Q526 434 536 444 Q532 450 516 446 Z" fill="#C99874" stroke="#47423E" stroke-width="1.15"/>
+    <!-- Main seamless lower leg + plantarflexed foot (50° beyond neutral) -->
+    <path d="M40 326
+             Q138 334 232 352
+             Q310 366 372 368
+             Q408 368 450 384
+             Q492 400 532 426
+             Q554 440 558 450
+             Q558 460 542 462
+             Q518 462 486 452
+             Q452 440 426 446
+             Q402 452 384 446
+             Q368 440 356 432
+             Q306 444 234 448
+             Q144 452 40 442 Z"
+          fill="url(#skinNear)" stroke="#2F3640" stroke-width="1.65" stroke-linejoin="round"/>
+
+    <!-- Soft anatomical watercolor shadows (calf belly, Achilles hollow, instep tendon, arch) -->
+    <path d="M56 422 Q156 432 254 434 Q314 428 358 422 L354 432 Q284 446 184 446 L48 438 Z" fill="#B57E5A" opacity="0.28" filter="url(#softWash)"/>
+    <path d="M236 424 Q298 424 352 414" fill="none" stroke="#9E6C4D" stroke-width="1.25" stroke-linecap="round" opacity="0.72"/>
+    <path d="M412 384 Q456 398 502 420" fill="none" stroke="#A67454" stroke-width="1.1" stroke-linecap="round" opacity="0.7"/>
+    <path d="M412 442 Q450 432 492 446" fill="none" stroke="#9C6A4C" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+    <!-- Outer ankle malleolus -->
+    <ellipse cx="392" cy="404" rx="11" ry="8.5" fill="#FAF0E6" stroke="#A87858" stroke-width="1.15" opacity="0.88"/>
+    <path d="M385 411 Q393 416 401 409" fill="none" stroke="#8C5D42" stroke-width="1.1" opacity="0.72"/>
+    <!-- Big toe nail detail -->
+    <path d="M538 438 Q548 442 552 448" fill="none" stroke="#7E5640" stroke-width="1.1" stroke-linecap="round" opacity="0.75"/>
+
+    <use href="#neutralAxis"/>
+
+    <!-- Magee-style curved directional red arrow showing downward plantarflexion -->
+    <path d="M446 254 Q504 274 536 334" fill="none" stroke="#C83E37" stroke-width="4.2" stroke-linecap="round"/>
+    <polygon points="544,352 524,332 544,324" fill="#C83E37"/>
+
+    <!-- Clean left edge soft white watercolor vignette fade -->
+    <rect x="26" y="206" width="54" height="410" fill="url(#leftFade)"/>
+  </g>
+
+  <!-- ==================== RIGHT PANEL: Dorsiflexion 20° (Magee Fig. 13.52 B) ==================== -->
+  <g transform="translate(664, 0)">
+    <use href="#mageeTableEdge"/>
+
+    <!-- Far (background) leg & dorsiflexed foot matching Magee Fig. 13.52B bilateral view -->
+    <path d="M42 222
+             Q146 232 238 258
+             Q306 276 358 282
+             Q378 284 388 272
+             Q380 238 370 202
+             Q366 184 374 174
+             Q384 166 394 176
+             Q406 196 416 238
+             Q426 280 430 314
+             Q428 338 410 344
+             Q390 348 372 338
+             Q334 342 264 348
+             Q186 350 42 332 Z"
+          fill="url(#skinFar)" stroke="#5E4D42" stroke-width="1.35" stroke-linejoin="round"/>
+    <path d="M398 228 Q408 264 414 304" fill="none" stroke="#9C755A" stroke-width="1" opacity="0.65"/>
+
+    <!-- Dorsiflexion 20° angle sector (measured from neutral vertical line 90° back toward shin 20°) -->
+    <path d="M396 398 L396 250 A148 148 0 0 0 345 259 Z" fill="url(#arcTeal)"/>
+    <path d="M396 250 A148 148 0 0 0 345 259" fill="none" stroke="#0F766E" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- Near (foreground) leg & dorsiflexed foot extending off padded plinth -->
+    <!-- Background toes slightly staggered behind big toe -->
+    <path d="M364 252 Q376 244 386 254 L388 282 Z" fill="#D4A684" stroke="#47423E" stroke-width="1.2"/>
+    <path d="M376 266 Q388 260 396 270 L398 296 Z" fill="#C99874" stroke="#47423E" stroke-width="1.15"/>
+    <!-- Main seamless lower leg + dorsiflexed foot (20° past anatomical 90°) -->
+    <path d="M40 326
+             Q138 334 232 352
+             Q308 366 364 368
+             Q378 368 380 356
+             Q370 316 356 274
+             Q348 250 354 238
+             Q362 228 374 236
+             Q386 248 394 276
+             Q406 314 418 358
+             Q428 396 430 426
+             Q428 450 408 454
+             Q388 456 368 442
+             Q356 434 344 434
+             Q296 446 232 450
+             Q144 452 40 442 Z"
+          fill="url(#skinNear)" stroke="#2F3640" stroke-width="1.65" stroke-linejoin="round"/>
+
+    <!-- Soft watercolor shadows + anterior ankle crease + venous pump calf highlight -->
+    <path d="M56 422 Q156 432 254 434 Q314 428 358 422 L354 432 Q284 446 184 446 L48 438 Z" fill="#B57E5A" opacity="0.28" filter="url(#softWash)"/>
+    <path d="M168 410 Q232 402 302 396 Q314 412 294 426 Q234 442 172 432 Z" fill="#14B8A6" opacity="0.22" filter="url(#softWash)"/>
+    <!-- Subtle venous return arrow along calf -->
+    <path d="M294 414 L224 418" fill="none" stroke="#0F766E" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <polygon points="210,419 228,412 227,425" fill="#0F766E"/>
+    <!-- Anterior ankle dorsiflexion skin creases & sole arch -->
+    <path d="M368 366 Q378 370 388 362" fill="none" stroke="#85583D" stroke-width="1.3" stroke-linecap="round" opacity="0.85"/>
+    <path d="M372 356 Q380 359 388 353" fill="none" stroke="#A67454" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+    <path d="M402 320 Q414 362 418 408" fill="none" stroke="#9C6A4C" stroke-width="1.2" stroke-linecap="round" opacity="0.75"/>
+    <!-- Outer ankle malleolus -->
+    <ellipse cx="392" cy="404" rx="11" ry="8.5" fill="#FAF0E6" stroke="#A87858" stroke-width="1.15" opacity="0.88"/>
+    <path d="M385 411 Q393 416 401 409" fill="none" stroke="#8C5D42" stroke-width="1.1" opacity="0.72"/>
+    <!-- Big toe nail detail -->
+    <path d="M359 244 Q364 250 361 258" fill="none" stroke="#7E5640" stroke-width="1.1" opacity="0.75"/>
+
+    <use href="#neutralAxis"/>
+
+    <!-- Magee-style curved directional teal arrow showing upward dorsiflexion -->
+    <path d="M454 316 Q448 250 398 222" fill="none" stroke="#0F766E" stroke-width="4.2" stroke-linecap="round"/>
+    <polygon points="382,214 408,215 398,233" fill="#0F766E"/>
+
+    <!-- Clean left edge soft white watercolor vignette fade -->
+    <rect x="26" y="206" width="54" height="410" fill="url(#leftFade)"/>
+  </g>
+</svg>
