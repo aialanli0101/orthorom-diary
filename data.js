@@ -585,7 +585,7 @@ window.ORTHO_DATA = {
       lockReason: "",
       lockFooter: "",
       rigKey: "tkr_ankle_pump",
-      illustrationSrc: "images/tkr_ankle_pump.svg",
+      illustrationSrc: "images/tkr_ankle_pump.jpg",
       panelLabels: { left: "左圖｜蹠屈緩慢下踩（正常參考 50°・走路至少 20°～25°）", right: "右圖｜背屈緩慢勾腳（正常參考 20°・走路至少 10°）" },
       defaultMode: "svg",
       videos: [
@@ -800,7 +800,7 @@ window.ORTHO_DATA = {
       lockReason: "術後前 2 週先以等長收縮與 0° 伸直打底，滿 2 週後自動解鎖直膝抬腿訓練。",
       lockFooter: "鎖定中（滿 14 天解鎖）",
       rigKey: "tkr_slr",
-      illustrationSrc: "images/tkr_slr.svg",
+      illustrationSrc: "images/tkr_slr.jpg",
       panelLabels: { left: "左圖｜先鎖直膝蓋 0°（健膝彎曲護腰）", right: "右圖｜直膝平穩抬高 30° 停留 5 秒" },
       defaultMode: "svg",
       videos: [
