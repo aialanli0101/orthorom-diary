@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>肩膝居家復健指南與追蹤日記｜OrthoROM（JOSPT / APTA 實證基準）</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 全站緊急紅燈警示置頂列（TKR 紅燈警訊觸發時顯示） -->
+  <div id="global-red-alert" class="global-red-alert hidden" role="alert" aria-live="assertive">
+    <div class="container global-red-alert-inner">
+      <div class="global-red-alert-text">
+        <strong>🔴 緊急回診紅燈警訊：</strong>
+        <span id="global-red-alert-msg">偵測到疑似感染或深層靜脈栓塞徵兆，請立即停止運動並儘速回診就醫！</span>
+      </div>
+      <button type="button" id="btn-dismiss-red-alert" class="btn btn-sm btn-light-danger">我知道了（保留紀錄警示）</button>
+    </div>
+  </div>
+
+  <!-- 頂部導覽與合規徽章列（對齊預覽圖頂部醫療白底設計） -->
+  <header class="app-header no-print">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="40" height="40" fill="none">
+            <rect width="40" height="40" rx="10" fill="#0F766E"/>
+            <!-- 關節骨骼醫療圖示 -->
+            <path d="M16 9C16 12 14.5 14 14.5 16C14.5 18.2 17 19 20 19C23 19 25.5 18.2 25.5 16C25.5 14 24 12 24 9" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <path d="M16 31C16 28 14.5 26 14.5 24C14.5 21.8 17 21 20 21C23 21 25.5 21.8 25.5 24C25.5 26 24 28 24 31" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            <line x1="14" y1="20" x2="26" y2="20" stroke="#99F6E4" stroke-width="2.2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text-wrap">
+          <h1 class="brand-title">肩膝居家復健指南與追蹤日記 <span class="brand-en">OrthoROM（JOSPT / APTA 實證基準）</span></h1>
+        </div>
+      </div>
+
+      <div class="header-right-group">
+        <div class="compliance-badges" aria-label="隱私與安全說明">
+          <span class="pill-badge pill-gray">🛡️ 不留真實個資</span>
+          <span class="pill-badge pill-teal">📱 紀錄僅存本機</span>
+          <span class="pill-badge pill-blue">🎬 內含醫院示範影片</span>
+        </div>
+        <button type="button" id="btn-clear-storage" class="btn btn-danger-outline btn-sm">
+          🗑️ 清空本機紀錄
+        </button>
+      </div>
+    </div>
+
+    <!-- 第二層：去識別化個案與分期同步列 -->
+    <div class="sync-strip">
+      <div class="container sync-strip-inner">
+        <div class="case-preset-group" role="group" aria-label="復健部位切換">
+          <button type="button" class="case-btn active" data-condition="shoulder" id="btn-preset-shoulder">
+            <span class="case-btn-check" aria-hidden="true">✓</span>
+            <span>虛構個案-S01｜五十肩</span>
+          </button>
+          <button type="button" class="case-btn" data-condition="tkr" id="btn-preset-tkr">
+            <span class="case-btn-check" aria-hidden="true">✓</span>
+            <span>虛構個案-K01｜人工膝關節置換（TKR）</span>
+          </button>
+        </div>
+
+        <div class="sync-controls-inline" id="stage-controls-row">
+          <!-- 由 app.js 動態渲染敏感度／術後週數／承重醫囑 -->
+        </div>
+
+        <div class="case-code-inline">
+          <label for="input-case-code" class="sr-only">去識別化代號</label>
+          <input
+            type="text"
+            id="input-case-code"
+            class="case-code-input"
+            value="虛構個案-S01"
+            maxlength="24"
+            autocomplete="off"
+            title="去識別化虛構代號（內建真實姓名／病歷號隱私防呆攔截）"
+            aria-describedby="privacy-guard-msg"
+          />
+          <span class="live-status-dot" title="純前端無資料庫，本機即時同步">
+            <span class="dot-green"></span>
+            <span id="header-sync-time">本機即時同步</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- 隱私防呆攔截提示 -->
+    <div id="privacy-guard-msg" class="alert alert-danger hidden no-print" role="alert"></div>
+
+    <!-- 實證功能性 ROM 里程碑條（五十肩 0~180° / TKR 5 階段連線節點） -->
+    <section class="card milestone-card no-print" id="rom-milestone-bar" aria-label="實證功能性 ROM 角度里程碑條">
+      <!-- 由 app.js 動態渲染 -->
+    </section>
+
+    <!-- 四大頁籤導覽列（新增獨立參考資料來源專區） -->
+    <div class="tab-bar-shell no-print">
+      <nav class="tab-nav" role="tablist" aria-label="主要功能頁籤">
+        <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="guide" id="tab-btn-guide">
+          1. 動作指南
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="diary" id="tab-btn-diary">
+          2. 每日追蹤日記
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="export" id="tab-btn-export">
+          3. 回診摘要與匯出
+        </button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sources" id="tab-btn-sources">
+          4. 資料來源
+        </button>
+      </nav>
+      <div class="tab-bar-meta" id="tab-bar-meta">
+        <!-- 動態顯示目前開放動作數或返回按鈕 -->
+      </div>
+    </div>
+
+    <!-- ==================== 頁籤一：肩／膝 AROM & PROM 動作指南 ==================== -->
+    <section id="panel-guide" class="tab-panel active no-print" role="tabpanel" aria-labelledby="tab-btn-guide">
+      <!-- 患者核心安全原則提示列 -->
+      <div class="clinical-principle-bar" role="note">
+        <strong>🩺 居家運動小叮嚀：</strong>
+        <span>做到「微緊繃或輕微痠痛的可忍受範圍」就好，過程中請不聳肩、不憋氣、不施加強壓。</span>
+      </div>
+
+      <!-- 動態臨床警示橫幅（例如 TKR 第 0～2 週紅底嚴禁墊膝窩警示） -->
+      <div id="guide-stage-banner" class="stage-alert-banner"></div>
+
+      <!-- 3 欄醫療級動作指南卡片網格 -->
+      <div id="exercise-cards-grid" class="exercise-grid">
+        <!-- 由 app.js 動態渲染 -->
+      </div>
+
+      <!-- 底部居家照護與紅燈警訊卡片區（五十肩三欄式／TKR 雙欄式） -->
+      <div id="home-care-section" class="home-care-section">
+        <!-- 由 app.js 動態渲染 -->
+      </div>
+    </section>
+
+    <!-- ==================== 頁籤二：防呆復健追蹤日記 ==================== -->
+    <section id="panel-diary" class="tab-panel no-print" role="tabpanel" aria-labelledby="tab-btn-diary">
+      <form id="rehab-diary-form" novalidate>
+        <div class="card diary-card">
+          <div class="section-header-row">
+            <div>
+              <h2 class="section-title">今日安全開放動作清單 — 勾選後填寫實際完成組數</h2>
+              <p class="section-desc" id="diary-stage-desc">
+                已依您目前的復健階段篩選出安全動作。請先勾選今日完成的動作，再於後方填入實際完成組數。
+              </p>
+            </div>
+            <div class="diary-date-box">
+              <label for="input-diary-date" class="field-label-inline">紀錄日期：</label>
+              <input type="date" id="input-diary-date" class="text-input date-input" required />
+            </div>
+          </div>
+
+          <div id="diary-form-error-summary" class="alert alert-danger hidden" role="alert"></div>
+
+          <div id="diary-checklist" class="diary-checklist">
+            <!-- 由 app.js 動態渲染 -->
+          </div>
+        </div>
+
+        <!-- 送出前必選：運動後身體狀況檢核 -->
+        <div class="card feedback-card">
+          <h2 class="section-title">送出前必選：運動後身體狀況檢核</h2>
+          <p class="section-desc">系統會依據您每項動作的疼痛指數（VAS）與下方回覆，即時提醒是否調整運動量，並自動彙整至回診摘要卡。</p>
+
+          <div class="feedback-grid" id="clinical-feedback-grid">
+            <!-- 2 小時痠痛法則（肩、膝共用） -->
+            <div class="feedback-box" id="box-two-hour-rule">
+              <h3 class="feedback-title">
+                <span class="required-star">*</span> 2 小時痠痛法則（肩、膝共用）
+              </h3>
+              <p class="feedback-question">
+                訓練後疼痛是否超過 <strong>2 小時</strong> 未緩解，或造成夜間痛加劇？
+              </p>
+              <div class="toggle-radio-group" role="radiogroup" aria-label="2 小時痠痛法則">
+                <label class="radio-pill-btn radio-warn">
+                  <input type="radio" name="twoHourPain" value="yes" />
+                  <span>是（痛超 2 小時／夜間加劇）</span>
+                </label>
+                <label class="radio-pill-btn radio-ok">
+                  <input type="radio" name="twoHourPain" value="no" />
+                  <span>否（2 小時內緩解）</span>
+                </label>
+              </div>
+              <div id="alert-two-hour-yellow" class="alert alert-warning compact-alert hidden" role="status">
+                <strong>🟡 黃燈提醒：</strong>今日負荷過強，下次建議降階減少組數、降低牽拉強度或延長冰敷／休息。
+              </div>
+            </div>
+
+            <!-- TKR 專屬安全檢核（伸直遲滯） -->
+            <div class="feedback-box hidden" id="box-tkr-extensor-lag">
+              <h3 class="feedback-title">
+                <span class="required-star">*</span> TKR 伸直遲滯（Extensor lag）檢核
+              </h3>
+              <p class="feedback-question">
+                執行直膝抬腿（SLR）時，膝蓋能否維持 <strong>完全打直（0°）</strong> 不下垂？
+              </p>
+              <div class="toggle-radio-group" role="radiogroup" aria-label="伸直遲滯檢核">
+                <label class="radio-pill-btn radio-ok">
+                  <input type="radio" name="tkrStraight" value="yes" />
+                  <span>能完全打直（無下垂）</span>
+                </label>
+                <label class="radio-pill-btn radio-warn">
+                  <input type="radio" name="tkrStraight" value="no" />
+                  <span>無法完全打直（抬起微彎）</span>
+                </label>
+              </div>
+              <div id="alert-extensor-lag-yellow" class="alert alert-warning compact-alert hidden" role="status">
+                <strong>🟡 疑似伸直遲滯（Extensor lag）：</strong>建議退回加強「膝關節下壓／股四頭肌等長收縮」與「足跟墊高被動伸直」。
+              </div>
+            </div>
+          </div>
+
+          <!-- TKR 紅燈緊急警訊檢核 -->
+          <div class="feedback-box red-flag-box hidden" id="box-tkr-red-flags">
+            <h3 class="feedback-title text-danger">
+              🔴 TKR 緊急紅燈警訊檢核（若有任一項請立即勾選）
+            </h3>
+            <div class="red-flag-checks">
+              <label class="checkbox-pill-danger">
+                <input type="checkbox" name="tkrRedFlag" value="單側小腿肚劇烈脹痛發燙（疑似深層靜脈栓塞）" />
+                <span>單側小腿肚劇烈脹痛發燙、壓痛或明顯腫脹</span>
+              </label>
+              <label class="checkbox-pill-danger">
+                <input type="checkbox" name="tkrRedFlag" value="發燒超過 38°C（疑似感染徵兆）" />
+                <span>體溫發燒超過 38°C 或畏寒</span>
+              </label>
+              <label class="checkbox-pill-danger">
+                <input type="checkbox" name="tkrRedFlag" value="傷口滲出黃綠色膿液（疑似傷口感染）" />
+                <span>傷口滲出黃綠色膿液、異味或紅腫熱痛擴大</span>
+              </label>
+            </div>
+            <div id="alert-tkr-red-inline" class="alert alert-danger compact-alert hidden" role="alert">
+              <strong>🔴 緊急就醫警訊：</strong>請立即停止居家復健並儘速回診骨科或前往急診評估！
+            </div>
+          </div>
+
+          <div class="form-submit-bar">
+            <button type="submit" class="btn btn-primary btn-xl" id="btn-save-diary">
+              💾 儲存今日復健日記
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- ==================== 頁籤三：回診摘要與模擬院所資料匯出 ==================== -->
+    <section id="panel-export" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-export">
+      <div class="export-top-grid no-print">
+        <div class="card">
+          <div class="card-header-flex">
+            <h2 class="section-title">各動作達標進度統計</h2>
+            <span class="pill-badge pill-teal" id="progress-case-label">虛構個案-S01</span>
+          </div>
+          <p class="section-desc">統計本機紀錄中「已完成組數 vs. 建議組數」。</p>
+          <div id="progress-bars-container" class="progress-bars-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header-flex">
+            <h2 class="section-title">本機復健歷史紀錄表</h2>
+            <button type="button" id="btn-seed-demo" class="btn btn-sm btn-outline">
+              ＋ 載入範例紀錄
+            </button>
+          </div>
+          <p class="section-desc">所有紀錄僅暫存於您的瀏覽器本機，不會上傳至任何外部網路。</p>
+          <div class="table-responsive">
+            <table class="data-table" id="history-table">
+              <thead>
+                <tr>
+                  <th>日期</th>
+                  <th>動作名稱</th>
+                  <th>類型</th>
+                  <th>組數</th>
+                  <th>體感</th>
+                  <th>VAS 疼痛</th>
+                  <th>臨床警示</th>
+                </tr>
+              </thead>
+              <tbody id="history-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="export-bottom-grid">
+        <!-- 回診治療師檢視摘要卡 -->
+        <div class="card summary-print-card" id="therapist-summary-card">
+          <div class="summary-print-header">
+            <div>
+              <span class="pill-badge pill-teal">回診治療師檢視專用</span>
+              <h2 class="section-title summary-title">回診治療師檢視摘要卡（去識別化）</h2>
+            </div>
+            <div class="summary-meta-right">
+              <span id="summary-generated-at">產生時間：--</span>
+            </div>
+          </div>
+
+          <div class="summary-kpi-grid" id="summary-kpi-grid"></div>
+          <div id="summary-alerts-area" class="summary-alerts-area"></div>
+          <div class="summary-exercise-breakdown" id="summary-exercise-breakdown"></div>
+
+          <div class="summary-footer-note">
+            ※ 本摘要由純前端居家復健工具彙整，不含任何真實個人資料，僅供回診與醫師、物理治療師討論復健進度參考。
+          </div>
+
+          <div class="export-action-buttons no-print">
+            <button type="button" id="btn-print-summary" class="btn btn-primary btn-lg">
+              🖨️ 列印／截圖摘要卡
+            </button>
+            <button type="button" id="btn-export-csv" class="btn btn-blue-outline btn-lg">
+              📥 下載 UTF-8 BOM CSV
+            </button>
+            <button type="button" id="btn-open-json-modal" class="btn btn-outline btn-lg">
+              🔌 放大檢視 JSON 封包
+            </button>
+          </div>
+        </div>
+
+        <!-- 模擬院所系統去識別化 JSON API 預覽 -->
+        <div class="card json-preview-card no-print">
+          <h2 class="section-title">模擬院所系統去識別化 JSON API 預覽</h2>
+          <div class="alert alert-warning compact-alert">
+            <strong>⚠ 僅為教學展示，未連線至真實醫療伺服器（HIS）</strong>
+          </div>
+          <pre class="json-code-block" id="inline-json-preview" aria-label="模擬 JSON API 資料封包"></pre>
+          <div class="json-actions">
+            <button type="button" id="btn-copy-json" class="btn btn-outline btn-sm">📋 複製 JSON 封包</button>
+            <span id="copy-json-status" class="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 頁籤四：完整臨床實證與醫院資料來源 ==================== -->
+    <section id="panel-sources" class="tab-panel no-print" role="tabpanel" aria-labelledby="tab-btn-sources">
+      <div id="sources-container" class="sources-page">
+        <!-- 由 app.js 動態渲染全部國際實證指引、台灣醫院影片來源與秒數參數依據 -->
+      </div>
+    </section>
+  </main>
+
+  <!-- VAS 視覺類比疼痛量表專屬點選視窗（純淨單一直線、無等分刻度；回傳後才顯示等分線與分數） -->
+  <div id="vas-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="vas-modal-title">
+    <div class="modal-dialog vas-modal-dialog">
+      <div class="modal-header">
+        <h2 id="vas-modal-title" class="section-title" style="margin:0;">📏 運動時疼痛指數（VAS 視覺類比量表）</h2>
+        <button type="button" id="btn-close-vas-modal" class="btn-icon-close" aria-label="關閉疼痛指數視窗">✕</button>
+      </div>
+
+      <div class="vas-edu-box">
+        <p style="margin:0 0 6px;">
+          <strong>什麼是 VAS 視覺類比量表？</strong>這是台灣各大醫院臨床常用的疼痛評估工具，由一條連續直線組成：最左端代表「<strong>完全不痛</strong>」，最右端代表「<strong>難以忍受的最劇烈疼痛</strong>」。
+        </p>
+        <p style="margin:0;">
+          請誠實依您執行「<strong id="vas-modal-ex-name">此項動作</strong>」當下的疼痛感受，<strong>直接憑直覺在下方直線上點選（或拖曳）一個位置</strong>。為避免數字影響判斷，點選時不顯示等分刻度，按下「確認回傳」後即會在該動作列顯示等分線與疼痛指數。
+        </p>
+      </div>
+
+      <div class="vas-blank-stage">
+        <div class="vas-blank-endpoints">
+          <span class="vas-end-left">😊 完全不痛</span>
+          <span class="vas-end-right">😣 難以忍受的最劇烈疼痛</span>
+        </div>
+
+        <!-- 純淨單一直線：完全沒有等分線與中間數字 -->
+        <div
+          id="vas-blank-hit-area"
+          class="vas-blank-hit-area"
+          role="slider"
+          tabindex="0"
+          aria-label="VAS 視覺類比疼痛直線，左端為完全不痛，右端為難以忍受的最劇烈疼痛"
+          aria-valuemin="0"
+          aria-valuemax="10"
+          aria-valuenow="0"
+        >
+          <div class="vas-blank-line">
+            <span class="vas-cap-left" aria-hidden="true"></span>
+            <span class="vas-cap-right" aria-hidden="true"></span>
+            <div id="vas-blank-marker" class="vas-blank-marker hidden" aria-hidden="true">
+              <span class="vas-marker-pin"></span>
+              <span class="vas-marker-stem"></span>
+            </div>
+          </div>
+        </div>
+
+        <p id="vas-modal-status" class="vas-modal-status">
+          👆 請直接點擊上方直線中的任一位置標記您的疼痛程度
+        </p>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="btn-cancel-vas" class="btn btn-outline">取消返回</button>
+        <button type="button" id="btn-confirm-vas" class="btn btn-primary btn-lg" disabled>
+          ✓ 確認並回傳疼痛指數
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- JSON API 完整檢視彈窗 -->
+  <div id="json-modal" class="modal-backdrop hidden no-print" role="dialog" aria-modal="true" aria-labelledby="json-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="json-modal-title" class="section-title">模擬院所系統 API 資料交換預覽（JSON）</h2>
+        <button type="button" id="btn-close-json-modal" class="btn-icon-close" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="alert alert-warning">
+        <strong>⚠ 教學展示聲明：</strong>此 JSON 封包僅為模擬院所系統去識別化交換格式展示用，系統採純前端無資料庫架構，<strong>絕未連線至任何真實醫院資訊系統（HIS）</strong>。
+      </div>
+      <pre class="json-code-block modal-json-code" id="modal-json-content"></pre>
+      <div class="modal-footer">
+        <button type="button" id="btn-modal-copy-json" class="btn btn-primary">📋 複製 JSON</button>
+        <button type="button" id="btn-modal-close-footer" class="btn btn-outline">關閉</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden no-print" role="status" aria-live="polite"></div>
+
+  <footer class="app-footer no-print">
+    <div class="container footer-flex">
+      <p style="margin:0;">
+        <strong>肩膝居家復健指南與追蹤日記</strong>｜不留真實個資・紀錄僅存本機瀏覽器・實際復健強度請遵照醫師與物理治療師醫囑。
+      </p>
+      <button type="button" id="btn-footer-sources" class="btn btn-sm btn-outline">
+        📚 查看全部臨床實證與醫院資料來源
+      </button>
+    </div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="svg-animations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

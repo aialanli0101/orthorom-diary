@@ -1,0 +1,1462 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>手貼牆肩外轉伸展（Wall External Rotation Stretch）｜雙視角生物力學指南</title>
+  <style>
+    /* ==========================================================================
+       高齡友善・高對比醫療專業樣式（純前端單檔・零外部依賴）
+       主體字體 >= 18px，支援桌機雙視角並排與手機響應式單欄檢視
+       ========================================================================== */
+    :root {
+      --bg-page: #f4f7f9;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border-color: #cbd5e1;
+      --border-light: #e2e8f0;
+
+      --teal-primary: #0f766e;
+      --teal-hover: #115e59;
+      --teal-soft: #ecfdf5;
+      --teal-border: #99f6e4;
+
+      --prom-blue: #2563eb;
+      --prom-dark: #1d4ed8;
+      --prom-soft: #eff6ff;
+      --prom-border: #bfdbfe;
+
+      --ok-green: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-border: #86efac;
+
+      --amber-main: #d97706;
+      --amber-text: #92400e;
+      --amber-bg: #fffbeb;
+      --amber-border: #fcd34d;
+
+      --danger-red: #dc2626;
+      --danger-dark: #b91c1c;
+      --danger-bg: #fef2f2;
+      --danger-border: #fca5a5;
+
+      --indigo-main: #4f46e5;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 18px;
+      --shadow-card: 0 3px 14px rgba(15, 23, 42, 0.06);
+      --shadow-focus: 0 0 0 4px rgba(15, 118, 110, 0.24);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      font-size: 18px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .hidden { display: none !important; }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 18px;
+    }
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+      outline: none;
+      box-shadow: var(--shadow-focus);
+    }
+
+    /* ---------- 頂部標題與合規徽章列 ---------- */
+    .app-header {
+      background: var(--bg-card);
+      border-bottom: 1.5px solid var(--border-light);
+      padding: 14px 0;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      margin: 2px 0 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--teal-primary);
+    }
+
+    .compliance-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .pill-gray { background: #f1f5f9; color: #334155; border: 1px solid #cbd5e1; }
+    .pill-teal { background: #e6f7f2; color: #0f766e; border: 1px solid #99f6e4; }
+    .pill-blue { background: var(--prom-soft); color: var(--prom-dark); border: 1px solid var(--prom-border); }
+
+    /* ---------- 主容器與卡片 ---------- */
+    .main-wrap {
+      padding: 18px 0 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* ---------- 頂部多組切換控制列 ---------- */
+    .toolbar-grid {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      white-space: nowrap;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: #eef2f6;
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      gap: 3px;
+    }
+
+    .seg-btn {
+      min-height: 44px;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover { color: var(--text-main); }
+    .seg-btn.active-teal { background: var(--teal-primary); color: #ffffff; box-shadow: 0 2px 6px rgba(15, 118, 110, 0.24); }
+    .seg-btn.active-blue { background: var(--prom-blue); color: #ffffff; box-shadow: 0 2px 6px rgba(37, 99, 235, 0.24); }
+    .seg-btn.active-green { background: var(--ok-green); color: #ffffff; box-shadow: 0 2px 6px rgba(21, 128, 61, 0.24); }
+    .seg-btn.active-red { background: var(--danger-red); color: #ffffff; box-shadow: 0 2px 6px rgba(220, 38, 38, 0.28); }
+    .seg-btn.active-amber { background: var(--amber-main); color: #ffffff; }
+
+    /* ---------- 動態臨床提醒橫幅 ---------- */
+    .clinical-banner {
+      border-radius: var(--radius-md);
+      padding: 13px 18px;
+      border: 2px solid transparent;
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .banner-blue { background: var(--prom-soft); border-color: var(--prom-border); color: #1e3a8a; }
+    .banner-green { background: var(--ok-bg); border-color: var(--ok-border); color: #14532d; }
+    .banner-amber { background: var(--amber-bg); border-color: var(--amber-border); color: var(--amber-text); }
+    .banner-red { background: var(--danger-bg); border-color: var(--danger-red); color: var(--danger-dark); }
+
+    /* ---------- 雙視角同步主視窗 ---------- */
+    .stage-card {
+      padding: 0;
+      overflow: hidden;
+    }
+
+    .stage-hud {
+      padding: 14px 20px;
+      background: #ffffff;
+      border-bottom: 1.5px solid var(--border-light);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .hud-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .phase-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: var(--teal-primary);
+    }
+
+    .phase-pill.is-hold { background: var(--amber-main); }
+    .phase-pill.is-out { background: #0369a1; }
+    .phase-pill.is-rest { background: var(--indigo-main); }
+
+    .big-countdown {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .big-countdown.cd-hold { color: #b45309; }
+    .big-countdown.cd-rest { color: #4338ca; }
+
+    .hud-right {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .tag-chip {
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .tag-hold-real { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+    .tag-rest-clinical { background: #e0f2fe; color: #075985; border: 1px solid #bae6fd; }
+    .tag-reps { background: #f1f5f9; color: #1e293b; border: 1px solid #cbd5e1; font-variant-numeric: tabular-nums; }
+
+    /* 雙視角網格 */
+    .dual-svg-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      background: var(--bg-subtle);
+      border-bottom: 1.5px solid var(--border-light);
+    }
+
+    .view-pane {
+      padding: 14px 16px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .view-pane:first-child {
+      border-right: 1.5px solid var(--border-light);
+    }
+
+    .view-pane.error-pane {
+      background: #fff7f7;
+    }
+
+    .view-pane-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .view-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .view-status-badge {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-blue { background: var(--prom-soft); color: var(--prom-dark); }
+    .status-green { background: var(--ok-bg); color: var(--ok-green); }
+    .status-red { background: var(--danger-bg); color: var(--danger-dark); border: 1px solid var(--danger-border); }
+
+    .svg-frame {
+      background: #ffffff;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .view-pane.error-pane .svg-frame {
+      border-color: var(--danger-border);
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .angle-redline-note {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ---------- 底部統一控制列與進度條拖曳（Timeline Scrubber） ---------- */
+    .controls-footer {
+      padding: 16px 20px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scrubber-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .scrubber-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .time-mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--text-secondary);
+      min-width: 52px;
+    }
+
+    .time-mono.right { text-align: right; }
+
+    .scrubber-track-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .timeline-range {
+      width: 100%;
+      height: 10px;
+      accent-color: var(--teal-primary);
+      cursor: pointer;
+    }
+
+    .phase-segments-bar {
+      display: flex;
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      overflow: hidden;
+      gap: 2px;
+    }
+
+    .pseg-in { background: #0f766e; }
+    .pseg-hold { background: #f59e0b; }
+    .pseg-out { background: #0284c7; }
+    .pseg-rest { background: #6366f1; }
+
+    .phase-legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .legend-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 4px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      padding: 8px 18px;
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn-primary { background: var(--teal-primary); color: #ffffff; }
+    .btn-primary:hover { background: var(--teal-hover); }
+    .btn-outline { background: #ffffff; color: var(--text-main); border-color: var(--border-color); }
+    .btn-outline:hover { border-color: var(--teal-primary); color: var(--teal-primary); background: var(--teal-soft); }
+    .btn-sound-on { background: var(--teal-soft); color: var(--teal-primary); border-color: var(--teal-border); }
+    .btn-sound-off { background: #f1f5f9; color: var(--text-muted); border-color: var(--border-color); }
+
+    /* ---------- 影片雙向驗證頁籤 ---------- */
+    .video-panel {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .video-ratio {
+      position: relative;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+      padding-top: min(56.25%, 484px);
+      background: #0f172a;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 1.5px solid var(--border-light);
+    }
+
+    .video-ratio iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .video-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+    }
+
+    /* ---------- 劑量、休息與禁忌資訊欄 ---------- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .info-box {
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      border: 1.5px solid var(--border-light);
+      background: #ffffff;
+    }
+
+    .info-box h2 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .info-box ul {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .info-box li {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .info-box.taboo-box {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .info-box.taboo-box h2,
+    .info-box.taboo-box li {
+      color: var(--danger-dark);
+    }
+
+    .app-footer {
+      text-align: center;
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      padding: 14px 0 28px;
+    }
+
+    /* ---------- 響應式斷點 ---------- */
+    @media (max-width: 900px) {
+      .dual-svg-grid { grid-template-columns: 1fr; }
+      .view-pane:first-child { border-right: none; border-bottom: 1.5px solid var(--border-light); }
+    }
+
+    @media (max-width: 600px) {
+      .seg-btn { padding: 6px 10px; font-size: 0.82rem; }
+      .big-countdown { font-size: 1.04rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- 頂部導覽與固定三枚倫理合規徽章 -->
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <svg viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+          <rect width="40" height="40" rx="10" fill="#0F766E"/>
+          <circle cx="20" cy="20" r="8" stroke="#99F6E4" stroke-width="2.4"/>
+          <path d="M20 8V14M20 26V32M8 20H14M26 20H32" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <div>
+          <h1 class="brand-title">手貼牆肩外轉伸展（Wall External Rotation Stretch）</h1>
+          <p class="brand-sub">雙視角生物力學指南｜參考：長安醫院復健科【肩關節 (3-5) 手貼牆運動】</p>
+        </div>
+      </div>
+
+      <div class="compliance-badges" aria-label="臨床倫理與合規聲明">
+        <span class="pill-badge pill-gray">🛡️ 零真實個資（虛構代號）</span>
+        <span class="pill-badge pill-teal">⚡ 無資料庫純前端運行</span>
+        <span class="pill-badge pill-blue">📘 台灣物理治療實證基準</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-wrap">
+    <!-- 控制總覽列：模式切換、左右患側、敏感度分級、標準／代償錯誤切換 -->
+    <section class="card" aria-label="動作設定與切換工具列">
+      <div class="toolbar-grid">
+        <div class="ctrl-group">
+          <span class="ctrl-label">檢視模式：</span>
+          <div class="segmented" role="tablist" aria-label="雙視角人偶與醫院影片切換">
+            <button type="button" class="seg-btn active-teal" id="tab-rig" role="tab" aria-selected="true">📐 雙視角生物力學人偶</button>
+            <button type="button" class="seg-btn" id="tab-video" role="tab" aria-selected="false">🎬 長安醫院真人示範影片</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">患側切換：</span>
+          <div class="segmented" role="group" aria-label="左右患側切換">
+            <button type="button" class="seg-btn active-blue" id="btn-side-right">右肩患側</button>
+            <button type="button" class="seg-btn" id="btn-side-left">左肩患側</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">敏感度分級（JOSPT）：</span>
+          <div class="segmented" role="group" aria-label="五十肩敏感度分級">
+            <button type="button" class="seg-btn" data-sens="high">高敏感度</button>
+            <button type="button" class="seg-btn active-teal" data-sens="moderate">中敏感度（預設）</button>
+            <button type="button" class="seg-btn" data-sens="low">低敏感度</button>
+          </div>
+        </div>
+
+        <div class="ctrl-group">
+          <span class="ctrl-label">姿勢對照：</span>
+          <div class="segmented" role="group" aria-label="標準動作與代償錯誤切換">
+            <button type="button" class="seg-btn active-green" id="btn-posture-std">✓ 標準正確動作</button>
+            <button type="button" class="seg-btn" id="btn-posture-err">⚠ 模擬常見代償錯誤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 動態臨床提醒橫幅（隨敏感度或代償錯誤模式即時切換） -->
+    <div id="clinical-banner" class="clinical-banner banner-blue" role="status" aria-live="polite"></div>
+
+    <!-- 主舞台卡片：雙視角人偶面板 OR 長安醫院真人示範影片 -->
+    <section class="card stage-card" aria-label="手貼牆肩外轉雙視角動畫與影片舞台">
+      <!-- ====== 分頁一：雙視角生物力學人偶 ====== -->
+      <div id="panel-rig">
+        <!-- 頂部同步階段 HUD -->
+        <div class="stage-hud">
+          <div class="hud-left">
+            <span id="phase-pill" class="phase-pill">緩慢轉身推進</span>
+            <span id="big-countdown" class="big-countdown">推進中：3 秒</span>
+          </div>
+          <div class="hud-right">
+            <span id="tag-hold-real" class="tag-chip tag-hold-real">長安醫院影片實測停留值：15 秒</span>
+            <span class="tag-chip tag-rest-clinical">換氣放鬆緩衝：3 秒（臨床防代償建議，非原影片強制值）</span>
+            <span id="tag-reps" class="tag-chip tag-reps">已完成：第 0 / 5 下</span>
+          </div>
+        </div>
+
+        <!-- 雙視角同步 SVG 面板 -->
+        <div class="dual-svg-grid">
+          <!-- 視角一：俯視圖（Top-Down Transverse-Plane） -->
+          <div class="view-pane" id="pane-top">
+            <div class="view-pane-header">
+              <span class="view-title">視角一｜俯視圖（Top-Down 橫切面）</span>
+              <span id="top-status-badge" class="view-status-badge status-blue">相對轉身參考 0°（非及格線）</span>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-top" viewBox="0 0 420 260" role="img" aria-label="手貼牆肩外轉俯視圖生物力學動畫"></svg>
+            </div>
+            <div class="angle-redline-note">
+              轉至微緊繃且不聳肩、無刺痛之可忍受範圍即可，相對轉身角度僅供參考（非固定及格標準）。
+            </div>
+          </div>
+
+          <!-- 視角二：正面 90° 姿勢檢核圖（Front View） -->
+          <div class="view-pane" id="pane-front">
+            <div class="view-pane-header">
+              <span class="view-title">視角二｜正面 90° 姿勢檢核圖</span>
+              <span id="front-status-badge" class="view-status-badge status-green">✓ 肩峰低於紅線・手肘 90° 貼身</span>
+            </div>
+            <div class="svg-frame">
+              <svg id="svg-front" viewBox="0 0 420 260" role="img" aria-label="手貼牆肩外轉正面 90 度姿勢檢核圖"></svg>
+            </div>
+            <div class="angle-redline-note">
+              雙視角共用同一時間軸狀態即時同步：檢核「肩峰不越水平防聳肩紅線」與「上臂緊貼軀幹側邊」。
+            </div>
+          </div>
+        </div>
+
+        <!-- 底部統一控制列（含進度條拖曳 Timeline Scrubber） -->
+        <div class="controls-footer">
+          <div class="scrubber-wrap">
+            <div class="scrubber-row">
+              <span id="scrub-cur" class="time-mono">0.0s</span>
+              <div class="scrubber-track-area">
+                <input
+                  id="timeline-scrubber"
+                  type="range"
+                  min="0"
+                  max="24"
+                  step="0.05"
+                  value="0"
+                  class="timeline-range"
+                  aria-label="單循環進度條拖曳（拖曳時暫停並逐格檢視雙視角）"
+                />
+                <div id="phase-segments-bar" class="phase-segments-bar" aria-hidden="true"></div>
+              </div>
+              <span id="scrub-max" class="time-mono right">24.0s</span>
+            </div>
+            <div class="phase-legend">
+              <span><i class="legend-dot" style="background:#0f766e;"></i>推進 3 秒</span>
+              <span><i class="legend-dot" style="background:#f59e0b;"></i><span id="legend-hold">終端停留 15 秒（實測）</span></span>
+              <span><i class="legend-dot" style="background:#0284c7;"></i>控制轉回 3 秒</span>
+              <span><i class="legend-dot" style="background:#6366f1;"></i>換氣放鬆緩衝 3 秒（臨床建議）</span>
+            </div>
+          </div>
+
+          <div class="action-row">
+            <div class="ctrl-group">
+              <button type="button" id="btn-play-pause" class="btn btn-primary">⏸ 暫停</button>
+              <button type="button" id="btn-restart" class="btn btn-outline">↺ 重新開始</button>
+              <div class="segmented" role="group" aria-label="播放速度切換">
+                <button type="button" id="btn-speed-1x" class="seg-btn active-teal">真實跟練原速 (1x)</button>
+                <button type="button" id="btn-speed-3x" class="seg-btn">課堂演示快轉 (3x)</button>
+              </div>
+            </div>
+
+            <div class="ctrl-group">
+              <span class="ctrl-label">停留秒數（長安實測）：</span>
+              <div class="segmented" role="group" aria-label="長安醫院實測停留秒數選擇">
+                <button type="button" class="seg-btn active-amber" data-hold="15">15 秒</button>
+                <button type="button" class="seg-btn" data-hold="20">20 秒</button>
+              </div>
+              <button type="button" id="btn-sound" class="btn btn-sound-on" aria-pressed="true">🔔 提示音：開</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====== 分頁二：長安醫院真人示範影片 ====== -->
+      <div id="panel-video" class="video-panel hidden">
+        <div class="video-ratio">
+          <iframe
+            id="yt-iframe"
+            src=""
+            data-src="https://www.youtube.com/embed/IYkM2WXtVPk?rel=0"
+            title="長安醫院復健科｜肩關節 (3-5) 手貼牆運動真人示範"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
+        </div>
+        <div class="video-footer-bar">
+          <div>
+            <strong>🎬 參考影片來源：長安醫院復健科【肩關節 (3-5) 手貼牆運動】</strong>
+            <div style="font-size:0.86rem;color:var(--text-muted);margin-top:2px;">
+              ※ 僅供非商業教學導覽與復健動作雙向驗證，實際牽拉強度與進度請遵照醫師及物理治療師醫囑。
+            </div>
+          </div>
+          <a
+            href="https://www.youtube.com/watch?v=IYkM2WXtVPk"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-outline"
+          >
+            原影片外部連結 ↗
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 劑量、組間休息與臨床動作禁忌資訊欄 -->
+    <section class="info-grid" aria-label="實證劑量與動作禁忌說明">
+      <div class="info-box">
+        <h2>📋 長安醫院實測劑量與臨床休息建議</h2>
+        <ul>
+          <li><strong>實測處方劑量</strong>：每下停留 <strong>15–20 秒</strong>｜每回 <strong>3–5 下</strong>｜每天 <strong>3–5 回</strong>（長安醫院復健科實測劑量）。</li>
+          <li><strong>組間休息建議</strong>：每回間隔休息建議 <strong>30–60 秒</strong>（臨床防疲勞建議，非原影片強制值）。</li>
+          <li><strong>臨床目標</strong>：針對五十肩「<strong>關節囊受限模式</strong>」進行溫和前側關節囊與<strong>旋轉肌袖</strong>伸展，改善梳頭、穿衣與安全帶動作。</li>
+        </ul>
+      </div>
+
+      <div class="info-box taboo-box">
+        <h2>⛔ 動作禁忌與常見代償防呆清單</h2>
+        <ul>
+          <li><strong>不聳肩</strong>：患側肩峰全程低於水平防聳肩紅線，轉身時保持肩頸放鬆下沉。</li>
+          <li><strong>手肘不離身</strong>：上臂緊貼胸廓側邊（可夾一條折疊毛巾協助檢核），手肘維持 90° 彎曲。</li>
+          <li><strong>不憋氣、不過度牽拉</strong>：終端停留時配合自然深呼吸；推進至微緊繃、無刺痛即可，切勿為追求特定角度硬拉誘發劇痛。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <strong>手貼牆肩外轉伸展（Wall External Rotation Stretch）</strong>｜純前端單檔無資料庫・零真實個資・遵循台灣物理治療實證與 JOSPT 敏感度原則建置。
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ==================== 臨床時間軸與敏感度規格 ==================== */
+      const TIMELINE = {
+        moveInSec: 3.0,
+        moveOutSec: 3.0,
+        repRestSec: 3.0
+      };
+
+      const SENSITIVITY_CONFIG = {
+        high: {
+          maxRelDeg: 8,
+          bannerClass: "banner-red",
+          bannerHtml:
+            "<strong>🛑 高敏感度保護提醒（頻繁夜間痛／痛先於緊）：</strong>急性高敏感期不建議進行積極牆面外轉牽拉！動畫幅度已自動鎖定於極低溫和範圍，<strong>建議優先退回「鐘擺運動」溫和減壓</strong>，待疼痛緩和進入中敏感度後再執行本伸展。"
+        },
+        moderate: {
+          maxRelDeg: 28,
+          bannerClass: "banner-blue",
+          bannerHtml:
+            "<strong>📘 中敏感度建議（預設，痛 4～6/10）：</strong>開放溫和至中度相對轉身參考演示（約 25°–30°），請緩慢轉至<strong>微緊繃感、無刺痛、可自然深呼吸停留</strong>處即可（相對轉身角度僅供參考，非固定及格標準）。"
+        },
+        low: {
+          maxRelDeg: 42,
+          bannerClass: "banner-green",
+          bannerHtml:
+            "<strong>✅ 低敏感度建議（無休息痛／AROM ≈ PROM）：</strong>開放較大相對軀幹旋轉示意（約 40°–45°，<strong>僅為相對軀幹旋轉參考示意，非硬性及格標準</strong>），重點維持上臂貼身與不聳肩，有效伸展關節囊受限模式。"
+        }
+      };
+
+      const state = {
+        viewMode: "rig", // 'rig' | 'video'
+        side: "right", // 'right' | 'left'
+        sensitivity: "moderate", // 'high' | 'moderate' | 'low'
+        compensationError: false,
+        holdSec: 15, // 15 | 20
+        speed: 1, // 1 | 3
+        paused: false,
+        soundOn: true,
+        elapsedSec: 0,
+        completedReps: 0,
+        lastPhase: ""
+      };
+
+      let lastTs = null;
+      let audioCtx = null;
+
+      /* ==================== 緩動與幾何工具 ==================== */
+      function easeInOutCubic(t) {
+        const x = Math.max(0, Math.min(1, t));
+        return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+      }
+
+      function getTotalCycleSec() {
+        return TIMELINE.moveInSec + state.holdSec + TIMELINE.moveOutSec + TIMELINE.repRestSec;
+      }
+
+      /**
+       * 圓角解剖錐度膠囊肢段（精確外公切圓公式，告別細線火柴人）
+       */
+      function drawTaperedLimb(p1, p2, r1, r2) {
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const d = Math.hypot(dx, dy);
+        if (d < 0.05) return "";
+        const base = Math.atan2(dy, dx);
+        const ratio = Math.max(-0.98, Math.min(0.98, (r1 - r2) / d));
+        const beta = Math.acos(ratio);
+        const a1 = base + beta;
+        const a2 = base - beta;
+        const p1L = { x: p1.x + r1 * Math.cos(a1), y: p1.y + r1 * Math.sin(a1) };
+        const p1R = { x: p1.x + r1 * Math.cos(a2), y: p1.y + r1 * Math.sin(a2) };
+        const p2L = { x: p2.x + r2 * Math.cos(a1), y: p2.y + r2 * Math.sin(a1) };
+        const p2R = { x: p2.x + r2 * Math.cos(a2), y: p2.y + r2 * Math.sin(a2) };
+        const large2 = r1 < r2 ? 1 : 0;
+        const large1 = r1 > r2 ? 1 : 0;
+        return `M${p1L.x.toFixed(1)} ${p1L.y.toFixed(1)} L${p2L.x.toFixed(1)} ${p2L.y.toFixed(1)} A${r2} ${r2} 0 ${large2} 0 ${p2R.x.toFixed(1)} ${p2R.y.toFixed(1)} L${p1R.x.toFixed(1)} ${p1R.y.toFixed(1)} A${r1} ${r1} 0 ${large1} 0 ${p1L.x.toFixed(1)} ${p1L.y.toFixed(1)} Z`;
+      }
+
+      /* ==================== Web Audio API 柔和正弦波提示音 ==================== */
+      function playChime(type) {
+        if (!state.soundOn) return;
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          if (!Ctx) return;
+          if (!audioCtx) audioCtx = new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+
+          const now = audioCtx.currentTime;
+          const notes = type === "enterHold" ? [523.25] : [659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + idx * 0.13);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.13);
+            gain.gain.linearRampToValueAtTime(0.1, now + idx * 0.13 + 0.03);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.13 + 0.34);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.13);
+            osc.stop(now + idx * 0.13 + 0.36);
+          });
+        } catch (_) {
+          // 忽略未互動前之音訊權限限制
+        }
+      }
+
+      /* ==================== 雙視角 SVG 渲染核心（座標鏡像、文字正向防呆） ==================== */
+      function renderDualViews(prog, phase, holdRatio) {
+        const isLeft = state.side === "left";
+        const isErr = state.compensationError;
+        const W = 420;
+        const mx = (x) => (isLeft ? W - x : x);
+        // 右肩患側：牆在右，軀幹逆時針左轉(-angle)；左肩患側：牆在左，軀幹順時針右轉(+angle)
+        const rotSign = isLeft ? 1 : -1;
+        const affSign = isLeft ? -1 : 1; // 右肩=+1(向右)，左肩=-1(向左)
+
+        const maxDeg = SENSITIVITY_CONFIG[state.sensitivity].maxRelDeg;
+        const curDeg = prog * maxDeg;
+        const rad = (rotSign * curDeg * Math.PI) / 180;
+
+        /* ==================== 視角一：俯視圖（Top-Down） ==================== */
+        // 牆面與突出牆角（中性深灰）
+        const wallX = isLeft ? 54 : 308;
+        const wallFaceX = isLeft ? 112 : 308;
+        const cx = mx(204);
+        const cy = 154;
+
+        const rotateAroundTorso = (dx, dy) => ({
+          x: cx + dx * Math.cos(rad) - dy * Math.sin(rad),
+          y: cy + dx * Math.sin(rad) + dy * Math.cos(rad)
+        });
+
+        // 雙肩座標（隨軀幹旋轉）
+        const shAff = rotateAroundTorso(affSign * 52, 0);
+        const shCon = rotateAroundTorso(-affSign * 52, 0);
+
+        // 標準動作：前臂剛體貼死牆角（不可滑動、不可穿透牆面！）
+        // 錯誤示範：手肘脫離軀幹向外張開，前臂歪斜離開牆角固定點
+        const errAmt = isErr ? prog : 0;
+        const wallAnchorX = mx(298); // 緊貼牆面內緣（x=308 往內 10px 為前臂半徑）
+        const elbowTop = isErr
+          ? {
+              x: shAff.x + affSign * (24 + errAmt * 18),
+              y: shAff.y + 18 + errAmt * 16
+            }
+          : {
+              // 上臂貼近軀幹側邊並順牆緣對齊，確保前臂垂直朝前平貼牆角
+              x: wallAnchorX,
+              y: Math.max(114, shAff.y + 8)
+            };
+
+        const palmTop = isErr
+          ? {
+              x: wallAnchorX - affSign * (errAmt * 26),
+              y: 72 + errAmt * 14
+            }
+          : {
+              x: wallAnchorX,
+              y: 66
+            };
+
+        // 對側腳向前跨出一步（健側淺冷灰 #CBD5E1）
+        const stepForward = prog * 38;
+        const footCon = { x: mx(170), y: 152 - stepForward };
+        const footAff = { x: mx(234), y: 162 };
+
+        // 胸軸線與相對轉身角度扇形
+        const axisLen = 92;
+        const startAxisEnd = { x: cx, y: cy - axisLen };
+        const curAxisEnd = {
+          x: cx + axisLen * Math.sin(rad),
+          y: cy - axisLen * Math.cos(rad)
+        };
+        const arcSweep = isLeft ? 1 : 0;
+        const angleFanD =
+          curDeg > 1.2
+            ? `M${cx} ${cy} L${startAxisEnd.x} ${startAxisEnd.y} A${axisLen} ${axisLen} 0 0 ${arcSweep} ${curAxisEnd.x.toFixed(1)} ${curAxisEnd.y.toFixed(1)} Z`
+            : "";
+        const angleArcD =
+          curDeg > 1.2
+            ? `M${startAxisEnd.x} ${startAxisEnd.y} A${axisLen} ${axisLen} 0 0 ${arcSweep} ${curAxisEnd.x.toFixed(1)} ${curAxisEnd.y.toFixed(1)}`
+            : "";
+
+        // 終端靜態停留時的柔和呼吸光圈
+        const breathR = phase === "hold" ? 102 + Math.sin(holdRatio * Math.PI * 6) * 4 : 0;
+        const breathArcD =
+          phase === "hold" && curDeg > 1.2
+            ? `M${cx} ${(cy - breathR).toFixed(1)} A${breathR.toFixed(1)} ${breathR.toFixed(1)} 0 0 ${arcSweep} ${(cx + breathR * Math.sin(rad)).toFixed(1)} ${(cy - breathR * Math.cos(rad)).toFixed(1)}`
+            : "";
+
+        const limbMainColor = isErr ? "#DC2626" : "#2563EB";
+        const limbDarkColor = isErr ? "#B91C1C" : "#1D4ED8";
+        const limbTipColor = isErr ? "#991B1B" : "#1E40AF";
+
+        // 起始 15% 殘影位置
+        const ghostShAff = { x: mx(256), y: 154 };
+        const ghostShCon = { x: mx(152), y: 154 };
+
+        const topSvgHtml = `
+          <defs>
+            <filter id="top-sh" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+          <rect width="420" height="260" fill="#F8FAFC"/>
+
+          <!-- 突出之牆角／門框（中性深灰） -->
+          <path d="M${wallX} 26 L${wallX + 58} 26 L${wallX + 58} 214 L${wallX} 214 Z" fill="#CBD5E1" stroke="#475569" stroke-width="2"/>
+          <path d="M${isLeft ? 20 : 308} 26 L${isLeft ? 112 : 400} 26 L${isLeft ? 112 : 400} 48 L${isLeft ? 20 : 308} 48 Z" fill="#94A3B8" stroke="#475569" stroke-width="1.8"/>
+          <line x1="${wallFaceX}" y1="26" x2="${wallFaceX}" y2="214" stroke="#334155" stroke-width="3.2"/>
+          <circle cx="${wallFaceX}" cy="66" r="5" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.8"/>
+          <text x="${mx(344)}" y="70" text-anchor="middle" font-size="11.5" font-weight="800" fill="#334155">牆角固定點</text>
+
+          <!-- 15% 起始姿勢殘影輪廓（Ghost Outline） -->
+          <g opacity="0.15">
+            <path d="${drawTaperedLimb(ghostShCon, ghostShAff, 18, 18)}" fill="#334155"/>
+            <path d="${drawTaperedLimb(ghostShAff, { x: wallAnchorX, y: 158 }, 11, 8.5)}" fill="#2563EB"/>
+            <path d="${drawTaperedLimb({ x: wallAnchorX, y: 158 }, { x: wallAnchorX, y: 66 }, 8.5, 6.2)}" fill="#2563EB"/>
+          </g>
+
+          <!-- 起始胸軸虛線、即時胸軸與相對轉身角度扇形 -->
+          <line x1="${cx}" y1="${cy}" x2="${startAxisEnd.x}" y2="${startAxisEnd.y}" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 5"/>
+          <text x="${cx}" y="${startAxisEnd.y - 8}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#64748B">起始正面朝向</text>
+          <path d="${angleFanD}" fill="${isErr ? "rgba(220,38,38,0.16)" : "rgba(37,99,235,0.18)"}"/>
+          <path d="${angleArcD}" fill="none" stroke="${limbMainColor}" stroke-width="2.8" stroke-linecap="round"/>
+          ${breathArcD ? `<path d="${breathArcD}" fill="none" stroke="rgba(37,99,235,0.45)" stroke-width="2.6" stroke-dasharray="6 5"/>` : ""}
+          <line x1="${cx}" y1="${cy}" x2="${curAxisEnd.x.toFixed(1)}" y2="${curAxisEnd.y.toFixed(1)}" stroke="${limbMainColor}" stroke-width="2.6" stroke-linecap="round"/>
+
+          <!-- 遠側健側腳（#CBD5E1 淺冷灰：對側腳向前跨步） -->
+          <ellipse cx="${footCon.x}" cy="${footCon.y.toFixed(1)}" rx="11" ry="22" fill="#CBD5E1" stroke="#94A3B8" stroke-width="1.6"/>
+          <ellipse cx="${footAff.x}" cy="${footAff.y}" rx="11" ry="19" fill="#E2E8F0" stroke="#94A3B8" stroke-width="1.4"/>
+          <text x="${mx(114)}" y="${(footCon.y - 6).toFixed(1)}" text-anchor="middle" font-size="11.5" font-weight="800" fill="#475569">對側腳跨前</text>
+          <line x1="${mx(142)}" y1="${(footCon.y - 6).toFixed(1)}" x2="${mx(158)}" y2="${(footCon.y - 2).toFixed(1)}" stroke="#64748B" stroke-width="1.4"/>
+
+          <!-- 遠側健側手臂（#CBD5E1 淺冷灰） -->
+          <path d="${drawTaperedLimb(shCon, { x: shCon.x - affSign * 16, y: shCon.y + 24 }, 10, 7.2)}" fill="#CBD5E1"/>
+          <circle cx="${shCon.x.toFixed(1)}" cy="${shCon.y.toFixed(1)}" r="9" fill="#CBD5E1"/>
+
+          <!-- 軀幹與頭部（#475569 圓潤膠囊輪廓） -->
+          <path d="${drawTaperedLimb(shCon, shAff, 19, 19)}" fill="#475569"/>
+          <circle cx="${cx}" cy="${cy}" r="18" fill="#334155" stroke="#64748B" stroke-width="1.8"/>
+          <!-- 鼻尖三角指示面朝旋轉方向 -->
+          <polygon points="${(cx + 22 * Math.sin(rad)).toFixed(1)},${(cy - 22 * Math.cos(rad)).toFixed(1)} ${(cx + 15 * Math.sin(rad - 0.36)).toFixed(1)},${(cy - 15 * Math.cos(rad - 0.36)).toFixed(1)} ${(cx + 15 * Math.sin(rad + 0.36)).toFixed(1)},${(cy - 15 * Math.cos(rad + 0.36)).toFixed(1)}" fill="#94A3B8"/>
+
+          <!-- 近側患側手臂（PROM 藍色／代償紅：上臂＋前臂剛體貼牆＋圓形關節帽） -->
+          <g filter="url(#top-sh)">
+            <path d="${drawTaperedLimb(shAff, elbowTop, 11.5, 8.8)}" fill="${limbMainColor}"/>
+            <path d="${drawTaperedLimb(elbowTop, palmTop, 8.8, 6.4)}" fill="${limbDarkColor}"/>
+            <circle cx="${shAff.x.toFixed(1)}" cy="${shAff.y.toFixed(1)}" r="10.2" fill="${limbDarkColor}"/>
+            <circle cx="${elbowTop.x.toFixed(1)}" cy="${elbowTop.y.toFixed(1)}" r="8.2" fill="${limbDarkColor}"/>
+            <circle cx="${palmTop.x.toFixed(1)}" cy="${palmTop.y.toFixed(1)}" r="6.4" fill="${limbTipColor}"/>
+            <circle cx="${shAff.x.toFixed(1)}" cy="${shAff.y.toFixed(1)}" r="3" fill="#FFFFFF"/>
+            <circle cx="${elbowTop.x.toFixed(1)}" cy="${elbowTop.y.toFixed(1)}" r="2.8" fill="#FFFFFF"/>
+            <circle cx="${palmTop.x.toFixed(1)}" cy="${palmTop.y.toFixed(1)}" r="2.4" fill="#FFFFFF"/>
+          </g>
+
+          ${
+            isErr
+              ? `<!-- 代償錯誤高亮標示 -->
+                 <line x1="${palmTop.x.toFixed(1)}" y1="${palmTop.y.toFixed(1)}" x2="${wallFaceX}" y2="${palmTop.y.toFixed(1)}" stroke="#DC2626" stroke-width="2.4" stroke-dasharray="4 3"/>
+                 <rect x="16" y="216" width="388" height="34" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.8"/>
+                 <text x="210" y="238" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">❌ 常見錯誤：手肘離身外張、前臂歪斜離牆，失去關節囊牽拉效果</text>`
+              : `<text x="${mx(354)}" y="142" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1D4ED8">患側前臂</text>
+                 <text x="${mx(354)}" y="158" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1D4ED8">剛體貼牆</text>
+                 <rect x="28" y="220" width="364" height="28" rx="14" fill="#EFF6FF" stroke="#BFDBFE"/>
+                 <text x="210" y="239" text-anchor="middle" font-size="11.5" font-weight="800" fill="#1E40AF">
+                   ${isLeft ? "左肩患側：右腳跨前 → 軀幹順時針右轉（遠離左側牆）" : "右肩患側：左腳跨前 → 軀幹逆時針左轉（遠離右側牆）"}
+                 </text>`
+          }
+        `;
+        document.getElementById("svg-top").innerHTML = topSvgHtml;
+
+        /* ==================== 視角二：正面 90° 姿勢檢核圖（Front View） ==================== */
+        const fCx = 210;
+        const redLineY = 82; // 肩峰上方水平防聳肩紅線（固定不動）
+        const baseShY = 98; // 標準肩峰高度（明顯低於紅線 16px）
+        const hikePx = isErr ? prog * 26 : 0; // 代償錯誤時肩峰上抬頂破紅線！
+        const flarePx = isErr ? prog * 34 : 0; // 代償錯誤時手肘向外打開離開肋骨！
+
+        const fAffSh = { x: mx(254), y: baseShY - hikePx };
+        const fConSh = { x: mx(166), y: baseShY };
+        const ribLineX = mx(256); // 軀幹側邊上臂貼身基準線
+        const fAffEl = { x: mx(258) + affSign * flarePx, y: 164 - hikePx * 0.72 };
+        // 手肘 90° 屈曲，前臂往外／前側微展開（隨轉身呈現外轉投影變化）
+        const forearmProj = 44 + prog * 14;
+        const fAffWr = {
+          x: fAffEl.x + affSign * forearmProj,
+          y: fAffEl.y - (isErr ? 10 * prog : 2)
+        };
+
+        const fConEl = { x: mx(154), y: 164 };
+        const fConWr = { x: mx(148), y: 214 };
+
+        // 90° 直角小方格標記
+        const sq = 13;
+        const sqX = fAffEl.x + affSign * sq;
+        const sqY = fAffEl.y - sq;
+        const square90D = !isErr
+          ? `M${fAffEl.x.toFixed(1)} ${sqY.toFixed(1)} L${sqX.toFixed(1)} ${sqY.toFixed(1)} L${sqX.toFixed(1)} ${fAffEl.y.toFixed(1)}`
+          : "";
+
+        const frontSvgHtml = `
+          <defs>
+            <filter id="fr-sh" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="2.5" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.18"/>
+            </filter>
+          </defs>
+          <rect width="420" height="260" fill="${isErr ? "#FFF7F7" : "#F8FAFC"}"/>
+
+          <!-- 檢核線 1：肩峰上方固定「水平防聳肩紅線」 -->
+          <line x1="20" y1="${redLineY}" x2="400" y2="${redLineY}" stroke="#DC2626" stroke-width="2.6" stroke-dasharray="8 6"/>
+          <rect x="18" y="48" width="142" height="26" rx="13" fill="#DC2626"/>
+          <text x="89" y="65" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">水平防聳肩紅線</text>
+
+          <!-- 檢核線 2：腋下／軀幹側邊「上臂貼身基準線」 -->
+          <line x1="${ribLineX}" y1="88" x2="${ribLineX}" y2="210" stroke="${isErr ? "#DC2626" : "#0F766E"}" stroke-width="2.2" stroke-dasharray="5 4"/>
+
+          <!-- 遠側健側手臂（#CBD5E1 淺冷灰） -->
+          <path d="${drawTaperedLimb(fConSh, fConEl, 10.5, 8)}" fill="#CBD5E1"/>
+          <path d="${drawTaperedLimb(fConEl, fConWr, 8, 6)}" fill="#CBD5E1"/>
+          <circle cx="${fConSh.x}" cy="${fConSh.y}" r="9.5" fill="#CBD5E1"/>
+          <circle cx="${fConEl.x}" cy="${fConEl.y}" r="7.5" fill="#CBD5E1"/>
+
+          <!-- 軀幹與頭部（#475569 圓潤輪廓） -->
+          <circle cx="${fCx}" cy="46" r="19" fill="#475569"/>
+          <rect x="${fCx - 7}" y="63" width="14" height="16" rx="5" fill="#475569"/>
+          <path d="M164 88 Q210 78 256 88 L248 214 Q210 222 172 214 Z" fill="#475569"/>
+
+          <!-- 夾毛巾貼身提示（標準模式） -->
+          ${!isErr ? `<ellipse cx="${mx(252)}" cy="144" rx="7" ry="14" fill="#99F6E4" stroke="#0F766E" stroke-width="1.5"/>` : ""}
+
+          <!-- 90° 直角基準線 -->
+          ${square90D ? `<path d="${square90D}" fill="none" stroke="#2563EB" stroke-width="2"/>` : ""}
+
+          <!-- 近側患側手臂（PROM 藍／代償紅：上臂＋90° 前臂＋關節帽） -->
+          <g filter="url(#fr-sh)">
+            <path d="${drawTaperedLimb(fAffSh, fAffEl, 12, 9)}" fill="${limbMainColor}"/>
+            <path d="${drawTaperedLimb(fAffEl, fAffWr, 9, 6.8)}" fill="${limbDarkColor}"/>
+            <circle cx="${fAffSh.x.toFixed(1)}" cy="${fAffSh.y.toFixed(1)}" r="10.8" fill="${limbDarkColor}"/>
+            <circle cx="${fAffEl.x.toFixed(1)}" cy="${fAffEl.y.toFixed(1)}" r="8.6" fill="${limbDarkColor}"/>
+            <circle cx="${fAffWr.x.toFixed(1)}" cy="${fAffWr.y.toFixed(1)}" r="6.8" fill="${limbTipColor}"/>
+            <circle cx="${fAffSh.x.toFixed(1)}" cy="${fAffSh.y.toFixed(1)}" r="3.2" fill="#FFFFFF"/>
+            <circle cx="${fAffEl.x.toFixed(1)}" cy="${fAffEl.y.toFixed(1)}" r="2.8" fill="#FFFFFF"/>
+            <circle cx="${fAffWr.x.toFixed(1)}" cy="${fAffWr.y.toFixed(1)}" r="2.4" fill="#FFFFFF"/>
+          </g>
+
+          <!-- 90° 肘角數值標示 -->
+          <text x="${(fAffEl.x + affSign * 22).toFixed(1)}" y="${(fAffEl.y + 22).toFixed(1)}" text-anchor="middle" font-size="13" font-weight="900" fill="${limbDarkColor}">90°</text>
+
+          ${
+            isErr
+              ? `<!-- 代償錯誤 1：聳肩頂破紅線 -->
+                 <line x1="${fAffSh.x}" y1="${baseShY}" x2="${fAffSh.x}" y2="${(fAffSh.y - 16).toFixed(1)}" stroke="#DC2626" stroke-width="2.8"/>
+                 <polygon points="${fAffSh.x},${(fAffSh.y - 22).toFixed(1)} ${fAffSh.x - 5},${(fAffSh.y - 12).toFixed(1)} ${fAffSh.x + 5},${(fAffSh.y - 12).toFixed(1)}" fill="#DC2626"/>
+                 <rect x="${mx(318) - 68}" y="22" width="136" height="26" rx="13" fill="#DC2626"/>
+                 <text x="${mx(318)}" y="39" text-anchor="middle" font-size="11.5" font-weight="800" fill="#FFFFFF">❌ 聳肩頂破紅線！</text>
+                 <!-- 代償錯誤 2：手肘外張離身間距紅箭頭 -->
+                 <line x1="${ribLineX}" y1="162" x2="${(fAffEl.x - affSign * 8).toFixed(1)}" y2="162" stroke="#DC2626" stroke-width="3"/>
+                 <text x="${mx(332)}" y="206" text-anchor="middle" font-size="11.5" font-weight="800" fill="#B91C1C">❌ 手肘外張離開肋骨</text>
+                 <rect x="20" y="222" width="380" height="28" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.6"/>
+                 <text x="210" y="240" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">請放鬆肩膀低於紅線，並將手肘收緊貼回肋骨側邊</text>`
+              : `<rect x="${mx(322) - 68}" y="44" width="136" height="26" rx="13" fill="#DCFCE7" stroke="#16A34A" stroke-width="1.5"/>
+                 <text x="${mx(322)}" y="61" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">✓ 肩低於紅線・無聳肩</text>
+                 <text x="${mx(332)}" y="128" text-anchor="middle" font-size="11.5" font-weight="800" fill="#0F766E">上臂貼身基準線 ✓</text>
+                 <rect x="34" y="222" width="352" height="28" rx="14" fill="#F0FDF4" stroke="#86EFAC"/>
+                 <text x="210" y="240" text-anchor="middle" font-size="11.5" font-weight="800" fill="#166534">✓ 標準檢核通過：手肘 90° 緊貼胸廓・有效伸展關節囊</text>`
+          }
+        `;
+        document.getElementById("svg-front").innerHTML = frontSvgHtml;
+
+        // 同步雙視角頂部狀態膠囊
+        const topBadge = document.getElementById("top-status-badge");
+        const frontBadge = document.getElementById("front-status-badge");
+        if (isErr) {
+          topBadge.textContent = "⚠ 模擬代償：手肘離身＋前臂離牆";
+          topBadge.className = "view-status-badge status-red";
+          frontBadge.textContent = "❌ 聳肩破紅線＋手肘外張";
+          frontBadge.className = "view-status-badge status-red";
+        } else {
+          topBadge.textContent = `相對轉身參考 ${Math.round(curDeg)}°（非及格線）`;
+          topBadge.className = "view-status-badge status-blue";
+          frontBadge.textContent = "✓ 肩峰低於紅線・手肘 90° 貼身";
+          frontBadge.className = "view-status-badge status-green";
+        }
+        document.getElementById("pane-top").classList.toggle("error-pane", isErr);
+        document.getElementById("pane-front").classList.toggle("error-pane", isErr);
+      }
+
+      /* ==================== 時間軸狀態解算與 UI 同步 ==================== */
+      function renderPhaseSegmentsBar() {
+        const tot = getTotalCycleSec();
+        const bar = document.getElementById("phase-segments-bar");
+        bar.innerHTML = `
+          <div class="pseg-in" style="width:${((TIMELINE.moveInSec / tot) * 100).toFixed(2)}%"></div>
+          <div class="pseg-hold" style="width:${((state.holdSec / tot) * 100).toFixed(2)}%"></div>
+          <div class="pseg-out" style="width:${((TIMELINE.moveOutSec / tot) * 100).toFixed(2)}%"></div>
+          <div class="pseg-rest" style="width:${((TIMELINE.repRestSec / tot) * 100).toFixed(2)}%"></div>
+        `;
+        document.getElementById("legend-hold").textContent = `終端停留 ${state.holdSec} 秒（實測）`;
+        document.getElementById("tag-hold-real").textContent = `長安醫院影片實測停留值：${state.holdSec} 秒`;
+      }
+
+      function updateClinicalBanner() {
+        const banner = document.getElementById("clinical-banner");
+        if (state.compensationError) {
+          banner.className = "clinical-banner banner-red";
+          banner.innerHTML =
+            "<strong>⚠ 常見代償錯誤警示：</strong>聳肩與手肘離身會失去真正關節囊牽拉效果！請切換回「✓ 標準正確動作」對照肩峰與手肘正確位置。";
+        } else {
+          const cfg = SENSITIVITY_CONFIG[state.sensitivity];
+          banner.className = `clinical-banner ${cfg.bannerClass}`;
+          banner.innerHTML = cfg.bannerHtml;
+        }
+      }
+
+      function evaluateAndRender(allowAudio) {
+        const tot = getTotalCycleSec();
+        const t1 = TIMELINE.moveInSec;
+        const t2 = t1 + state.holdSec;
+        const t3 = t2 + TIMELINE.moveOutSec;
+        const e = Math.max(0, Math.min(tot, state.elapsedSec));
+
+        let phase = "in";
+        let prog = 0;
+        let remSec = 0;
+        let holdRatio = 0;
+
+        if (e < t1) {
+          phase = "in";
+          prog = easeInOutCubic(e / TIMELINE.moveInSec);
+          remSec = t1 - e;
+        } else if (e < t2) {
+          phase = "hold";
+          prog = 1;
+          holdRatio = (e - t1) / state.holdSec;
+          remSec = t2 - e;
+        } else if (e < t3) {
+          phase = "out";
+          prog = 1 - easeInOutCubic((e - t2) / TIMELINE.moveOutSec);
+          remSec = t3 - e;
+        } else {
+          phase = "rest";
+          prog = 0;
+          remSec = Math.max(0, tot - e);
+        }
+
+        // 音效觸發：進入終端停留 / 停留歸零進入回放
+        if (allowAudio && !state.paused && state.speed === 1) {
+          if (state.lastPhase === "in" && phase === "hold") playChime("enterHold");
+          if (state.lastPhase === "hold" && phase === "out") playChime("endHold");
+        }
+        state.lastPhase = phase;
+
+        const pill = document.getElementById("phase-pill");
+        const cd = document.getElementById("big-countdown");
+        const secCeil = Math.max(1, Math.ceil(remSec));
+
+        if (phase === "in") {
+          pill.textContent = "緩慢轉身推進";
+          pill.className = "phase-pill";
+          cd.textContent = `推進轉身：${secCeil} 秒`;
+          cd.className = "big-countdown";
+        } else if (phase === "hold") {
+          pill.textContent = "終端靜態停留";
+          pill.className = "phase-pill is-hold";
+          cd.textContent = `終端停留：倒數 ${secCeil} 秒（自然深呼吸、勿憋氣）`;
+          cd.className = "big-countdown cd-hold";
+        } else if (phase === "out") {
+          pill.textContent = "緩慢離心控制轉回";
+          pill.className = "phase-pill is-out";
+          cd.textContent = `控制轉回：${secCeil} 秒`;
+          cd.className = "big-countdown";
+        } else {
+          pill.textContent = "換氣放鬆緩衝";
+          pill.className = "phase-pill is-rest";
+          cd.textContent = `換氣放鬆緩衝：倒數 ${secCeil} 秒`;
+          cd.className = "big-countdown cd-rest";
+        }
+
+        const scrubber = document.getElementById("timeline-scrubber");
+        scrubber.max = tot.toFixed(2);
+        scrubber.value = e.toFixed(2);
+        document.getElementById("scrub-cur").textContent = `${e.toFixed(1)}s`;
+        document.getElementById("scrub-max").textContent = `${tot.toFixed(1)}s`;
+        document.getElementById("tag-reps").textContent = `已完成：第 ${state.completedReps} / 5 下`;
+
+        renderDualViews(prog, phase, holdRatio);
+      }
+
+      /* ==================== requestAnimationFrame 主迴圈 ==================== */
+      function tick(ts) {
+        if (lastTs === null) lastTs = ts;
+        const dt = Math.min(0.1, (ts - lastTs) / 1000);
+        lastTs = ts;
+
+        if (state.viewMode === "rig" && !state.paused) {
+          const tot = getTotalCycleSec();
+          state.elapsedSec += dt * state.speed;
+          if (state.elapsedSec >= tot) {
+            state.elapsedSec -= tot;
+            state.completedReps = state.completedReps >= 5 ? 1 : state.completedReps + 1;
+          }
+          evaluateAndRender(true);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      /* ==================== 事件綁定與初始化 ==================== */
+      function init() {
+        renderPhaseSegmentsBar();
+        updateClinicalBanner();
+        evaluateAndRender(false);
+
+        // 檢視模式：雙視角人偶 ↔ 長安醫院真人示範影片
+        const tabRig = document.getElementById("tab-rig");
+        const tabVid = document.getElementById("tab-video");
+        const panelRig = document.getElementById("panel-rig");
+        const panelVid = document.getElementById("panel-video");
+        const ytIframe = document.getElementById("yt-iframe");
+
+        tabRig.addEventListener("click", () => {
+          state.viewMode = "rig";
+          tabRig.className = "seg-btn active-teal";
+          tabVid.className = "seg-btn";
+          tabRig.setAttribute("aria-selected", "true");
+          tabVid.setAttribute("aria-selected", "false");
+          panelRig.classList.remove("hidden");
+          panelVid.classList.add("hidden");
+        });
+
+        tabVid.addEventListener("click", () => {
+          state.viewMode = "video";
+          tabVid.className = "seg-btn active-teal";
+          tabRig.className = "seg-btn";
+          tabVid.setAttribute("aria-selected", "true");
+          tabRig.setAttribute("aria-selected", "false");
+          panelVid.classList.remove("hidden");
+          panelRig.classList.add("hidden");
+          if (!ytIframe.getAttribute("src")) {
+            ytIframe.setAttribute("src", ytIframe.dataset.src);
+          }
+        });
+
+        // 左右患側切換（純座標鏡像，文字正向防呆）
+        const btnR = document.getElementById("btn-side-right");
+        const btnL = document.getElementById("btn-side-left");
+        btnR.addEventListener("click", () => {
+          state.side = "right";
+          btnR.className = "seg-btn active-blue";
+          btnL.className = "seg-btn";
+          evaluateAndRender(false);
+        });
+        btnL.addEventListener("click", () => {
+          state.side = "left";
+          btnL.className = "seg-btn active-blue";
+          btnR.className = "seg-btn";
+          evaluateAndRender(false);
+        });
+
+        // 三級敏感度切換（JOSPT）
+        document.querySelectorAll("[data-sens]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.sensitivity = btn.dataset.sens;
+            document.querySelectorAll("[data-sens]").forEach((b) => {
+              b.className = b === btn ? "seg-btn active-teal" : "seg-btn";
+            });
+            updateClinicalBanner();
+            evaluateAndRender(false);
+          });
+        });
+
+        // 標準動作 vs. 常見代償錯誤切換
+        const btnStd = document.getElementById("btn-posture-std");
+        const btnErr = document.getElementById("btn-posture-err");
+        btnStd.addEventListener("click", () => {
+          state.compensationError = false;
+          btnStd.className = "seg-btn active-green";
+          btnErr.className = "seg-btn";
+          updateClinicalBanner();
+          evaluateAndRender(false);
+        });
+        btnErr.addEventListener("click", () => {
+          state.compensationError = true;
+          btnErr.className = "seg-btn active-red";
+          btnStd.className = "seg-btn";
+          updateClinicalBanner();
+          evaluateAndRender(false);
+        });
+
+        // 播放／暫停與重新開始
+        const btnPlay = document.getElementById("btn-play-pause");
+        btnPlay.addEventListener("click", () => {
+          state.paused = !state.paused;
+          btnPlay.textContent = state.paused ? "▶ 播放" : "⏸ 暫停";
+        });
+
+        document.getElementById("btn-restart").addEventListener("click", () => {
+          state.elapsedSec = 0;
+          state.completedReps = 0;
+          state.paused = false;
+          state.lastPhase = "";
+          btnPlay.textContent = "⏸ 暫停";
+          evaluateAndRender(false);
+        });
+
+        // 進度條拖曳（Timeline Scrubber：拖曳立即暫停並逐格同步雙視角）
+        document.getElementById("timeline-scrubber").addEventListener("input", (e) => {
+          state.paused = true;
+          btnPlay.textContent = "▶ 播放";
+          state.elapsedSec = Number(e.target.value);
+          state.lastPhase = "";
+          evaluateAndRender(false);
+        });
+
+        // 速度切換（1x 原速 / 3x 快轉）
+        const btn1x = document.getElementById("btn-speed-1x");
+        const btn3x = document.getElementById("btn-speed-3x");
+        btn1x.addEventListener("click", () => {
+          state.speed = 1;
+          btn1x.className = "seg-btn active-teal";
+          btn3x.className = "seg-btn";
+        });
+        btn3x.addEventListener("click", () => {
+          state.speed = 3;
+          btn3x.className = "seg-btn active-teal";
+          btn1x.className = "seg-btn";
+        });
+
+        // 15 秒 / 20 秒停留切換晶片
+        document.querySelectorAll("[data-hold]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.holdSec = Number(btn.dataset.hold);
+            state.elapsedSec = 0;
+            state.lastPhase = "";
+            document.querySelectorAll("[data-hold]").forEach((b) => {
+              b.className = b === btn ? "seg-btn active-amber" : "seg-btn";
+            });
+            renderPhaseSegmentsBar();
+            evaluateAndRender(false);
+          });
+        });
+
+        // Web Audio 提示音開關
+        const btnSound = document.getElementById("btn-sound");
+        btnSound.addEventListener("click", () => {
+          state.soundOn = !state.soundOn;
+          btnSound.textContent = state.soundOn ? "🔔 提示音：開" : "🔕 提示音：關";
+          btnSound.className = state.soundOn ? "btn btn-sound-on" : "btn btn-sound-off";
+          btnSound.setAttribute("aria-pressed", String(state.soundOn));
+          if (state.soundOn) playChime("enterHold");
+        });
+
+        requestAnimationFrame(tick);
+      }
+
+      document.addEventListener("DOMContentLoaded", init);
+    })();
+  </script>
+</body>
+</html>
